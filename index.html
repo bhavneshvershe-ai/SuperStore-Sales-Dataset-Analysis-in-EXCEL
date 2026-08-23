@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperStoreUS 2015 Financial Diagnostic & Action Plan</title>
+    <style>
+        :root {
+            --primary-navy: #0F172A;
+            --accent-blue: #2563EB;
+            --success-green: #10B981;
+            --warning-red: #EF4444;
+            --bg-slate: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-navy);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .slide-container {
+            width: 1000px;
+            height: 562.5px; /* 16:9 Aspect Ratio */
+            background-color: var(--bg-slate);
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+        }
+
+        .slide-container.active {
+            display: flex;
+        }
+
+        /* Slide Header */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .slide-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-navy);
+        }
+
+        .slide-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Slide Content Layouts */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Cards & Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; width: 100%; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 100%; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card.highlight {
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .card.danger {
+            border-left: 4px solid var(--warning-red);
+            background-color: #FEF2F2;
+        }
+
+        .card.success {
+            border-left: 4px solid var(--success-green);
+            background-color: #ECFDF5;
+        }
+
+        /* Typography Helpers */
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary-navy);
+            margin: 8px 0;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .badge-danger { background: #FEE2E2; color: #991B1B; }
+        .badge-success { background: #D1FAE5; color: #065F46; }
+        .badge-neutral { background: #E2E8F0; color: #334155; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: var(--bg-slate);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Footer / Navigation */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 1000px;
+            margin-top: 15px;
+            color: white;
+        }
+
+        .nav-btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .nav-btn:hover { background: #1D4ED8; }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .slide-counter { font-size: 14px; font-weight: 500; }
+
+        /* Cover Slide Specifics */
+        .cover-slide {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #1E293B 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .cover-slide h1 { font-size: 40px; margin-bottom: 15px; }
+        .cover-slide p { font-size: 18px; color: #94A3B8; margin-bottom: 30px; }
+        .cover-tag { background: rgba(255,255,255,0.1); padding: 6px 16px; border-radius: 20px; font-size: 12px; }
+
+        ul { list-style: none; }
+        ul li { margin-bottom: 8px; font-size: 13px; position: relative; padding-left: 15px; }
+        ul li::before { content: "•"; position: absolute; left: 0; color: var(--accent-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: Title Slide -->
+    <div class="slide-container cover-slide active">
+        <span class="cover-tag">Executive Board Briefing | Strictly Confidential</span>
+        <h1 style="margin-top: 20px;">SuperStoreUS 2015 Financial Diagnostic & Action Plan</h1>
+        <p>Realigning operations to stop margin erosion and scale profitability[cite: 2].</p>
+        <div style="font-size: 12px; color: #64748B;">Data as of June 2015 | Prepared by Data Analytics Team[cite: 2]</div>
+    </div>
+
+    <!-- SLIDE 2: Executive Summary -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Executive Summary</div>
+                <div class="slide-subtitle">Revenue Volume vs. Bottom-Line Profitability Disconnect[cite: 2]</div>
+            </div>
+            <span class="badge badge-neutral">Overview</span>
+        </div>
+        <div class="slide-content" style="flex-direction: column;">
+            <div class="grid-3" style="margin-bottom: 20px;">
+                <div class="card highlight">
+                    <span class="stat-label">Total Revenue</span>
+                    <div class="stat-value">$1,924,338</div>
+                    <span style="font-size: 12px; color: var(--text-muted);">H1 2015 Performance[cite: 1, 2]</span>
+                </div>
+                <div class="card highlight">
+                    <span class="stat-label">Total Profit</span>
+                    <div class="stat-value">$224,078</div>
+                    <span style="font-size: 12px; color: var(--text-muted);">Net Yield[cite: 1, 2]</span>
+                </div>
+                <div class="card highlight">
+                    <span class="stat-label">Profit Margin</span>
+                    <div class="stat-value">11.64%</div>
+                    <span style="font-size: 12px; color: var(--text-muted);">Baseline Metric[cite: 1, 2]</span>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="card danger">
+                    <strong style="color: var(--warning-red); margin-bottom: 8px;">Key Margin Drag Factors[cite: 1, 2]</strong>
+                    <ul>
+                        <li><strong>South Region:</strong> Net loss of -$14,424.05 (-4.04% margin)[cite: 1, 2].</li>
+                        <li><strong>Category Deficits:</strong> Tables lost -$7,240; Bookcases lost -$930[cite: 1, 2].</li>
+                        <li><strong>Shipping Traps:</strong> Rubber Bands (-86.33% margin) &amp; Scissors (-19.12% margin)[cite: 1, 2].</li>
+                    </ul>
+                </div>
+                <div class="card success">
+                    <strong style="color: var(--success-green); margin-bottom: 8px;">Growth &amp; Expansion Drivers[cite: 1, 2]</strong>
+                    <ul>
+                        <li><strong>Small Business Segment:</strong> Yields 16.31% margin ($65.3K profit)[cite: 1, 2].</li>
+                        <li><strong>Central Region:</strong> Top margin performer at 17.26%[cite: 1, 2].</li>
+                        <li><strong>Office Supplies:</strong> Primary profit engine ($89.5K profit / 16.24% margin)[cite: 1, 2].</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Revenue Growth Trajectory -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">June 2015 Revenue Surge</div>
+                <div class="slide-subtitle">Strong MoM momentum driven by high-value technology items[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-success">+15.92% MoM</span>
+        </div>
+        <div class="slide-content">
+            <div class="card" style="flex: 2; justify-content: center; align-items: center;">
+                <svg width="100%" height="200" viewBox="0 0 500 200" style="overflow: visible;">
+                    <path d="M 30,160 L 110,150 L 190,120 L 270,90 L 350,80 L 430,30" fill="none" stroke="#2563EB" stroke-width="4"/>
+                    <circle cx="430" cy="30" r="6" fill="#10B981" />
+                    <text x="30" y="180" font-size="10" fill="#64748B">Jan</text>
+                    <text x="110" y="180" font-size="10" fill="#64748B">Feb</text>
+                    <text x="190" y="180" font-size="10" fill="#64748B">Mar</text>
+                    <text x="270" y="180" font-size="10" fill="#64748B">Apr</text>
+                    <text x="350" y="180" font-size="10" fill="#64748B">May</text>
+                    <text x="420" y="180" font-size="10" fill="#1E293B" font-weight="bold">Jun 2015</text>
+                    <text x="360" y="20" font-size="12" fill="#10B981" font-weight="bold">$355,368.80</text>
+                </svg>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 15px;">
+                <div class="card highlight">
+                    <span class="stat-label">June Revenue</span>
+                    <div class="stat-value">$355,369</div>
+                    <p style="font-size: 12px; color: var(--text-muted);">vs May: $306,572 (+15.92%)[cite: 1, 2]</p>
+                </div>
+                <div class="card">
+                    <strong style="font-size: 14px; margin-bottom: 5px;">Product Spotlight[cite: 1, 2]</strong>
+                    <p style="font-size: 12px; color: var(--text-dark);"><strong>Fellowes PB500 Electric Punch Plastic Comb Binding Machine[cite: 1, 2]</strong></p>
+                    <p style="font-size: 18px; font-weight: bold; color: var(--accent-blue); margin-top: 5px;">$69,013.48</p>
+                    <p style="font-size: 11px; color: var(--text-muted);">Single-product total sales driver[cite: 1, 2]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Category Performance -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Category Diagnostics: Office Supplies Lead</div>
+                <div class="slide-subtitle">High revenue share does not translate to top profit yield[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-neutral">Category Mix</span>
+        </div>
+        <div class="slide-content">
+            <table style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Revenue</th>
+                        <th>Profit</th>
+                        <th>Margin %</th>
+                        <th>Key Sub-Category Engine</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Technology</strong></td>
+                        <td>$712,265</td>
+                        <td>~$75,286</td>
+                        <td>10.57%</td>
+                        <td>Phones &amp; Communications[cite: 1, 2]</td>
+                    </tr>
+                    <tr style="background-color: #ECFDF5;">
+                        <td><strong>Office Supplies</strong></td>
+                        <td>~$551,262</td>
+                        <td><strong>$89,525</strong></td>
+                        <td><strong style="color: var(--success-green);">16.24%</strong></td>
+                        <td><strong>Binders &amp; Accessories ($59,296 Profit / 31.89% Margin)[cite: 1, 2]</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Furniture</strong></td>
+                        <td>~$660,810</td>
+                        <td>~$59,274</td>
+                        <td>8.97%</td>
+                        <td>Chairs &amp; Matting (Eroded by Tables)[cite: 1, 2]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Loss Leaders & Profit Erosion -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Profit Erosion &amp; "The Danger Zone"</div>
+                <div class="slide-subtitle">Severe logistical cost traps and unprofitable lines[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-danger">Immediate Action</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card danger">
+                <strong style="color: var(--warning-red); margin-bottom: 10px;">Sub-Category Deficits[cite: 1, 2]</strong>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Tables:</strong> $193,765 Sales | <span style="color: var(--warning-red); font-weight: bold;">-$7,240 Deficit</span> (-3.74% Margin)[cite: 1, 2]</li>
+                    <li><strong>Bookcases:</strong> Net loss of <span style="color: var(--warning-red); font-weight: bold;">-$930</span> (-0.86% Margin)[cite: 1, 2]</li>
+                </ul>
+            </div>
+            <div class="card danger">
+                <strong style="color: var(--warning-red); margin-bottom: 10px;">Shipping Cost Traps[cite: 1, 2]</strong>
+                <p style="font-size: 12px; margin-bottom: 10px; color: var(--text-dark);">Disproportionate shipping relative to unit pricing destroys margin on low-cost items[cite: 1, 2]:</p>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Rubber Bands:</strong> <span style="color: var(--warning-red); font-weight: bold;">-86.33% Margin</span> (-$1,545 Loss)[cite: 1, 2]</li>
+                    <li><strong>Scissors:</strong> <span style="color: var(--warning-red); font-weight: bold;">-19.12% Margin</span> (-$1,291 Loss)[cite: 1, 2]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Customer Segment Analysis -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Customer Segment Yield</div>
+                <div class="slide-subtitle">Small Business yields double the margin of Corporate volume[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-neutral">Segmentation</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card">
+                <span class="stat-label">Corporate Segment</span>
+                <div class="stat-value">$657,785</div>
+                <p style="font-size: 14px; font-weight: bold; color: var(--text-muted); margin-bottom: 10px;">Margin: 8.28% (Lowest)[cite: 1, 2]</p>
+                <p style="font-size: 12px; color: var(--text-muted);">Generates high volume but underperforms on overall profitability due to aggressive discounting[cite: 1, 2].</p>
+            </div>
+            <div class="card success">
+                <span class="stat-label">Small Business Segment</span>
+                <div class="stat-value" style="color: var(--success-green);">$400,294</div>
+                <p style="font-size: 14px; font-weight: bold; color: var(--success-green); margin-bottom: 10px;">Margin: 16.31% ($65,305 Profit)[cite: 1, 2]</p>
+                <p style="font-size: 12px; color: var(--text-dark);">Strategic Opportunity: Reallocating CAC to Small Business delivers a higher profit yield per dollar sold[cite: 1, 2].</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Regional Breakdown Table -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Regional Performance Matrix</div>
+                <div class="slide-subtitle">Central leads efficiency; South operates at a structural loss[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-neutral">Geographic Analysis</span>
+        </div>
+        <div class="slide-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Region</th>
+                        <th>Total Sales ($)[cite: 1]</th>
+                        <th>Revenue Share (%)[cite: 1]</th>
+                        <th>Profit Margin (%)[cite: 1]</th>
+                        <th>Status[cite: 1, 2]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>East</strong></td>
+                        <td>$592,171.49</td>
+                        <td>30.77%</td>
+                        <td>14.40%</td>
+                        <td><span class="badge badge-success">Revenue Leader</span>[cite: 1]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>West</strong></td>
+                        <td>$526,776.57</td>
+                        <td>27.37%</td>
+                        <td>14.40%</td>
+                        <td><span class="badge badge-success">Stable Driver</span>[cite: 1, 2]</td>
+                    </tr>
+                    <tr style="background-color: #ECFDF5;">
+                        <td><strong>Central</strong></td>
+                        <td>$448,284.70</td>
+                        <td>23.30%</td>
+                        <td><strong>17.26%</strong></td>
+                        <td><span class="badge badge-success">Top Margin Performer</span>[cite: 1]</td>
+                    </tr>
+                    <tr style="background-color: #FEF2F2;">
+                        <td><strong>South</strong></td>
+                        <td>$357,105.12</td>
+                        <td>18.56%</td>
+                        <td><strong style="color: var(--warning-red);">-4.04%</strong></td>
+                        <td><span class="badge badge-danger">Net Deficit (-$14.4k)</span>[cite: 1, 2]</td>
+                    </tr>
+                    <tr>
+                        <td><strong>North</strong></td>
+                        <td>$0.00</td>
+                        <td>0.00%</td>
+                        <td>0.00%</td>
+                        <td><span class="badge badge-neutral">No Data Recorded</span>[cite: 1]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: South Region Audit -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">South Region Turnaround Plan</div>
+                <div class="slide-subtitle">Deep dive into the only operating territory in deficit[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-danger">Urgent Audit Required</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card danger" style="justify-content: center;">
+                <span class="stat-label">South Region Sales</span>
+                <div class="stat-value">$357,105.12</div>
+                <span class="stat-label" style="margin-top: 10px;">Net Loss</span>
+                <div class="stat-value" style="color: var(--warning-red);">-$14,424.05</div>
+                <p style="font-size: 12px; color: var(--text-dark); margin-top: 5px;">Overall Margin: -4.04%[cite: 1, 2]</p>
+            </div>
+            <div class="card">
+                <strong style="margin-bottom: 12px;">Primary Sub-Category Loss Drivers[cite: 1, 2]</strong>
+                <ul>
+                    <li style="margin-bottom: 15px;">
+                        <strong>Telephones &amp; Communication:</strong>
+                        <div style="color: var(--warning-red); font-weight: bold;">-$12,905 Profit Loss[cite: 1, 2]</div>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <strong>Envelopes:</strong>
+                        <div style="color: var(--warning-red); font-weight: bold;">-$4,321 Profit Loss[cite: 1, 2]</div>
+                    </li>
+                </ul>
+                <strong style="margin-top: 10px; margin-bottom: 5px; font-size: 12px;">Required Actions:[cite: 1, 2]</strong>
+                <p style="font-size: 11px; color: var(--text-muted);">Adjust regional pricing tiers, reduce vendor allowances, and cap promotional discounting immediately[cite: 1, 2].</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Central Region Blueprint -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Central Region Scaling Model</div>
+                <div class="slide-subtitle">The operational blueprint for high-margin expansion[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-success">Scaling Target</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card success" style="justify-content: center;">
+                <span class="stat-label">Central Sales</span>
+                <div class="stat-value">$448,284.70</div>
+                <span class="stat-label" style="margin-top: 10px;">Total Profit Generated</span>
+                <div class="stat-value" style="color: var(--success-green);">$77,365.00</div>
+                <p style="font-size: 12px; font-weight: bold; color: var(--success-green); margin-top: 5px;">Industry Leading 17.26% Margin[cite: 1, 2]</p>
+            </div>
+            <div class="card" style="justify-content: center;">
+                <strong style="margin-bottom: 10px;">Strategic Playbook[cite: 1, 2]</strong>
+                <p style="font-size: 13px; color: var(--text-dark); margin-bottom: 15px;">Central lags East and West in top-line scale, but leads significantly in operational efficiency[cite: 1, 2].</p>
+                <ul>
+                    <li>Reallocate marketing budget to the Central territory[cite: 1, 2].</li>
+                    <li>Expand sales headcount to capture higher order volume[cite: 1, 2].</li>
+                    <li>Preserve high-margin product category mix during scale[cite: 1, 2].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: North Region Investigation -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">North Region Data Anomaly</div>
+                <div class="slide-subtitle">Pipeline investigation vs. market entry strategy[cite: 1, 2]</div>
+            </div>
+            <span class="badge badge-neutral">Pipeline Check</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card highlight">
+                <strong style="margin-bottom: 10px; color: var(--accent-blue);">Hypothesis 1: Data Ingestion Issue[cite: 2]</strong>
+                <p style="font-size: 13px; color: var(--text-dark); margin-bottom: 10px;">$0.00 recorded sales indicates missing transaction records[cite: 1, 2].</p>
+                <p style="font-size: 12px; color: var(--text-muted);">Action: Direct data engineering to verify if North region transactions are unmapped or misallocated during data ingestion[cite: 1, 2].</p>
+            </div>
+            <div class="card highlight">
+                <strong style="margin-bottom: 10px; color: var(--accent-blue);">Hypothesis 2: Market Expansion Opportunity[cite: 2]</strong>
+                <p style="font-size: 13px; color: var(--text-dark); margin-bottom: 10px;">Fully unpenetrated operating territory[cite: 2].</p>
+                <p style="font-size: 12px; color: var(--text-muted);">Action: Require Executive Board evaluation for a targeted, phased market entry strategy into the territory[cite: 1, 2].</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Action Framework (Stop, Review, Go) -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Operational Triage Framework</div>
+                <div class="slide-subtitle">Tactical reallocation to expand bottom-line margins[cite: 2]</div>
+            </div>
+            <span class="badge badge-neutral">Execution Plan</span>
+        </div>
+        <div class="slide-content grid-3">
+            <div class="card danger">
+                <strong style="color: var(--warning-red); margin-bottom: 10px;">STOP[cite: 2]</strong>
+                <ul>
+                    <li>Phase out / reprice Tables (-$7.2k loss)[cite: 1, 2].</li>
+                    <li>Discontinue low-margin accessories (Rubber Bands, Scissors)[cite: 1, 2].</li>
+                    <li>Halt unlimited discounts in South[cite: 2].</li>
+                </ul>
+            </div>
+            <div class="card highlight">
+                <strong style="color: var(--accent-blue); margin-bottom: 10px;">REVIEW[cite: 2]</strong>
+                <ul>
+                    <li>Audit South distribution channels &amp; vendor terms[cite: 1, 2].</li>
+                    <li>Investigate North $0 revenue data pipeline[cite: 1, 2].</li>
+                    <li>Review Corporate discount threshold tiers[cite: 1, 2].</li>
+                </ul>
+            </div>
+            <div class="card success">
+                <strong style="color: var(--success-green); margin-bottom: 10px;">GO[cite: 2]</strong>
+                <ul>
+                    <li>Shift marketing spend to Small Business segment[cite: 1, 2].</li>
+                    <li>Scale Central region sales headcount[cite: 1, 2].</li>
+                    <li>Double-down on Binders &amp; Accessories ($59k profit)[cite: 1, 2].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Board Approval / Next Steps -->
+    <div class="slide-container">
+        <div class="slide-header">
+            <div>
+                <div class="slide-title">Executive Action Items</div>
+                <div class="slide-subtitle">Decoupling profit from raw revenue volume[cite: 2]</div>
+            </div>
+            <span class="badge badge-success">Board Decision</span>
+        </div>
+        <div class="slide-content grid-2">
+            <div class="card highlight" style="justify-content: center;">
+                <span class="stat-label">Baseline Margin</span>
+                <div class="stat-value">11.64%[cite: 1, 2]</div>
+                <p style="font-size: 13px; color: var(--text-dark); margin-top: 10px;">Eliminating logistical loss-leaders and expanding high-yield engines will elevate baseline profitability[cite: 2].</p>
+            </div>
+            <div class="card success" style="justify-content: center;">
+                <strong style="margin-bottom: 15px; font-size: 16px; color: var(--success-green);">Required Board Approvals:[cite: 2]</strong>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Approve South Region Operational Audit</strong> &amp; immediate pricing restructuring[cite: 1, 2].</li>
+                    <li><strong>Approve Sales Budget Reallocation</strong> toward Central territory expansion[cite: 1, 2].</li>
+                    <li><strong>Approve Product Line Restructuring</strong> for negative-margin categories[cite: 1, 2].</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="nav-container">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">Previous</button>
+        <div class="slide-counter"><span id="currentSlide">1</span> / 12</div>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next</button>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const totalSlides = slides.length;
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === currentSlideIndex) {
+                    slide.classList.add('active');
+                }
+            });
+            document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
+            document.getElementById('prevBtn').disabled = currentSlideIndex === 0;
+            document.getElementById('nextBtn').disabled = currentSlideIndex === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = totalSlides - 1;
+            updateSlides();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                changeSlide(1);
+            } else if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            }
+        });
+
+        updateSlides();
+    </script>
+</body>
+</html>
